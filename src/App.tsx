@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X,
-  Sparkles, Database, BrainCircuit, BarChart3, Code2, ExternalLink
+  Sparkles, BrainCircuit, BarChart3, Code2, ExternalLink
 } from "lucide-react";
 
 type Project = {
@@ -105,8 +105,6 @@ const projects: Project[] = [
     ],
     showcase: "Machine-learning application"
   },
-
-  // NEW PROJECT 1: CAREERGPT
   {
     title: "CareerGPT – AI Resume Analyzer",
     category: "Generative AI",
@@ -130,8 +128,6 @@ const projects: Project[] = [
     ],
     showcase: "Generative AI application"
   },
-
-  // NEW PROJECT 2: DOCUCHAT AI
   {
     title: "DocuChat AI – PDF RAG Assistant",
     category: "Generative AI",
@@ -145,7 +141,6 @@ const projects: Project[] = [
       "Sentence Transformers",
       "Streamlit"
     ],
-    // Add your DocuChat GitHub URL here when available.
     focus: "Document intelligence, semantic retrieval and context-aware question answering",
     workflow: [
       "Upload PDF documents and extract their text",
@@ -156,7 +151,30 @@ const projects: Project[] = [
     ],
     showcase: "RAG-based AI application"
   },
-
+  {
+    title: "MediAgent AI – Agentic Healthcare Research Assistant",
+    category: "Generative AI",
+    stream: "Machine Learning",
+    description: "An AI-powered healthcare research assistant in development, designed to retrieve information from trusted medical research sources, coordinate multi-step research tasks and generate structured, source-grounded summaries.",
+    tech: [
+      "Python",
+      "LLMs",
+      "RAG",
+      "LangGraph",
+      "Hugging Face",
+      "FastAPI"
+    ],
+    status: "In Development",
+    focus: "Agentic AI workflows, healthcare knowledge retrieval and research assistance",
+    workflow: [
+      "Identify and process trusted healthcare research documents",
+      "Retrieve relevant information using semantic search and RAG",
+      "Design multi-step research workflows using AI agents",
+      "Generate structured research summaries with source references",
+      "Evaluate retrieval quality and response accuracy"
+    ],
+    showcase: "Agentic AI research application"
+  },
   {
     title: "House Price Prediction System",
     category: "Machine Learning",
@@ -177,7 +195,7 @@ const projects: Project[] = [
     stream: "Machine Learning",
     description: "An advanced water-quality and environmental data intelligence project in development, using real-world Kerala datasets as its foundation.",
     tech: ["Python", "Data Analysis", "Machine Learning"],
-    status: "In development",
+    status: "In Development",
     focus: "Water-quality and environmental data intelligence using Kerala datasets",
     workflow: [
       "Work with real-world Kerala water datasets",
@@ -585,7 +603,7 @@ function App() {
 
           <div className="filter-line skill-filters">
             <span>SKILL SET</span>
-            {skillGroups.map(s => (
+            {["All", "Programming", "Data", "Database", "Web", "AI"].map(s => (
               <button
                 key={s}
                 className={skillFilter === s ? "active" : ""}
